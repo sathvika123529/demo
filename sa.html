@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kothapally Sathvika Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f8ff;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    /* THIN STICKY HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background-color: #007acc;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      letter-spacing: 1px;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* LANDING PAGE NAME AND BUTTONS */
+    .landing {
+      margin-top: 70px; /* space for fixed header */
+    }
+
+    .landing-name {
+      font-size: 3em;
+      color: #007acc;
+      margin-bottom: 10px;
+    }
+
+    .landing-title {
+      font-size: 1.2em;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .btn-container {
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #007acc;
+      color: white;
+      padding: 15px 30px;
+      margin: 10px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #005f99;
+      transform: scale(1.05);
+    }
+
+    /* SECTION MODALS */
+    .section-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 800px;
+      width: 90%;
+      display: none;
+      background-color: white;
+      padding: 60px 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      z-index: 1000;
+    }
+
+    section h2 {
+      color: #007acc;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    section p, section ul {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    section ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background-color: #007acc;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close-btn:hover {
+      background-color: #005f99;
+    }
+
+    @media (max-width: 600px) {
+      .landing-name {
+        font-size: 2em;
+      }
+      .landing-title {
+        font-size: 1em;
+      }
+      .btn {
+        display: block;
+        margin: 15px auto;
+      }
+      .section-container {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THIN HEADER -->
+  <header>
+    Kothapally Sathvika | Portfolio
+  </header>
+
+  <!-- LANDING PAGE -->
+  <div class="landing">
+    <div class="landing-name">Hi, I am Kothapally Sathvika</div>
+    <div class="landing-title">B.Tech Student | Aspiring Full Stack Web Developer</div>
+
+    <div class="btn-container">
+      <button class="btn" onclick="showSection('about')">About</button>
+      <button class="btn" onclick="showSection('achievements')">Achievements</button>
+      <button class="btn" onclick="showSection('certifications')">Certifications</button>
+      <button class="btn" onclick="showSection('contact')">Contact</button>
+    </div>
+  </div>
+
+  <!-- SECTION MODALS -->
+  <div class="section-container" id="about">
+    <button class="close-btn" onclick="closeSection()">X</button>
+    <h2>About Me</h2>
+    <p>I’m a passionate web development student skilled in HTML, CSS, and JavaScript. 
+    I enjoy creating interactive and user-friendly websites while continuously improving my coding and design skills.</p>
+  </div>
+
+  <div class="section-container" id="achievements">
+    <button class="close-btn" onclick="closeSection()">X</button>
+    <h2>Achievements</h2>
+    <ul>
+      <li>Attended meetings at Tech Mahindra and seconf</li>
+      <li>Participated in college-level coding challenges and hackathons</li>
+    </ul>
+  </div>
+
+  <div class="section-container" id="certifications">
+    <button class="close-btn" onclick="closeSection()">X</button>
+    <h2>Certifications</h2>
+    <ul>
+      <li>Python Programming  Coursera</li>
+      <li>Web Development botcamp</li>
+      <li>CISCO</li>
+      <li>IBM</li>
+      <li>Infosys spring board</li>
+    </ul>
+  </div>
+
+  <div class="section-container" id="contact">
+        <button class="close-btn" onclick="closeSection()">X</button>
+
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:sathvika@example.com">sathvika@example.com</a></p>
+  </div>
+
+  <script>
+    function showSection(id) {
+      const sections = document.querySelectorAll('.section-container');
+      sections.forEach(sec => sec.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function closeSection() {
+      const sections = document.querySelectorAll('.section-container');
+      sections.forEach(sec => sec.style.display = 'none');
+    }
+  </script>
+
+</body>
+</html>
